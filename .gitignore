@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Frontend build & test artifacts
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Tauri / Rust build artifacts
+src-tauri/target/
+src-tauri/gen/schemas/
+release-artifacts/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
+
+# Local handoff, runtime data and secrets
+/HANDOFF.md
+.env.*
+*.sqlite*
+*.db
+*.db-shm
+*.db-wal
+*.pem
+*.key
+/backups/
+/data/
