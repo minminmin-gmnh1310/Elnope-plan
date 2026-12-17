@@ -68,6 +68,13 @@ export const CommandPalette: React.FC = () => {
         },
       },
       {
+        id: 'cmd-sync',
+        group: 'Thao tác nhanh',
+        label: 'Sửa bằng AI / Markdown',
+        icon: Sparkles,
+        action: () => setAiImportModalOpen(true, true),
+      },
+      {
         id: 'cmd-ai-import',
         group: 'Thao tác nhanh',
         label: 'AI Import JSON / Markdown Roadmap',

@@ -58,3 +58,9 @@ Hãy thiết kế roadmap cho ứng dụng Elnope Flow và CHỈ TRẢ VỀ mộ
 - Roadmap lớn: yêu cầu AI chia nhiều lượt nhưng **giữ nguyên ID**; hoặc import từng phần thành các project riêng.
 - Muốn khóa thứ tự học: đặt `"dependencyMode": "hard"` (có thể đổi bất kỳ lúc nào trên toolbar).
 - Đặc tả đầy đủ các trường và quy tắc validate: [AI_IMPORT_SCHEMA.md](AI_IMPORT_SCHEMA.md).
+
+## Chỉnh sửa dự án hiện tại (1.5.0)
+
+Ứng dụng tạo yêu cầu bằng generateAiEditMarkdownPrompt. Thêm yêu cầu cụ thể, chế độ, từng tài liệu có tên tệp và cuối cùng là bản xuất có mã. Ví dụ hướng dẫn cho AI trong chế độ đồng bộ thông minh
+
+> Trả về duy nhất một khối Markdown chứa đầy đủ kế hoạch. Giữ nguyên ef-node, ef-sub, required, các dấu [x] và quy tắc cạnh khi đổi tên. Không tạo mã cho mục mới. Cập nhật tên ở ## Dependencies và tránh vòng lặp. Chỉ dùng các nguồn bổ sung làm tài liệu tham khảo.

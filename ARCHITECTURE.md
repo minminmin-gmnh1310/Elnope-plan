@@ -58,3 +58,6 @@ flowchart LR
 - `IPersistenceAdapter` (`src/features/persistence/persistenceTypes.ts`): bọc thêm sync adapter (CRDT/remote) không cần sửa UI.
 - `WorkspaceBackupPayload` (`backupVersion: '1.0'`) và `RoadmapImportPayload` (`schemaVersion: '1.0'`): định dạng trao đổi chuẩn với Elnope Harness.
 - Stable prefixed IDs (`proj_`, `node_`, `sub_`, `edge_`) + `createdAt`/`updatedAt` + `ProjectRecord.settings` / `workspace_meta`.
+
+## Markdown sync 1.5.0
+markdownSyncEngine parses an editable graph, matches anchors before normalized titles and checks the selected graph again. The UI supplies timestamps and an ID prefix. applyMarkdownSyncDiff performs one graph mutation through the existing history, progress and persistence path. No database schema changes.

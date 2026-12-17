@@ -1,6 +1,6 @@
 [package]
 name = "elnope-flow"
-version = "1.4.0"
+version = "1.5.0"
 description = "Elnope Flow — Visual Node-Based Planning & Dependency Graph Desktop Application"
 authors = ["Elnope"]
 edition = "2021"

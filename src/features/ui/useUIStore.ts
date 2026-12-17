@@ -12,6 +12,7 @@ export interface ToastItem {
 interface UIState {
   activeView: AppViewId;
   commandPaletteOpen: boolean;
+  syncMode: boolean;
   aiImportModalOpen: boolean;
   createProjectModalOpen: boolean;
   canvasSearchQuery: string;
@@ -22,7 +23,7 @@ interface UIState {
   toasts: ToastItem[];
   setActiveView: (view: AppViewId) => void;
   setCommandPaletteOpen: (open: boolean) => void;
-  setAiImportModalOpen: (open: boolean) => void;
+  setAiImportModalOpen: (open: boolean, syncMode?: boolean) => void;
   setCreateProjectModalOpen: (open: boolean) => void;
   setCanvasSearchOpen: (open: boolean) => void;
   setCanvasSearchQuery: (query: string) => void;
@@ -34,6 +35,7 @@ interface UIState {
 export const useUIStore = create<UIState>((set) => ({
   activeView: 'roadmap',
   commandPaletteOpen: false,
+  syncMode: false,
   aiImportModalOpen: false,
   createProjectModalOpen: false,
   canvasSearchQuery: '',
@@ -56,7 +58,8 @@ export const useUIStore = create<UIState>((set) => ({
         : { activeView, focusRequest: null, canvasSearchOpen: false, canvasSearchQuery: '' }
     ),
   setCommandPaletteOpen: (commandPaletteOpen) => set({ commandPaletteOpen }),
-  setAiImportModalOpen: (aiImportModalOpen) => set({ aiImportModalOpen }),
+  setAiImportModalOpen: (aiImportModalOpen, syncMode = false) =>
+    set({ aiImportModalOpen, syncMode }),
   setCreateProjectModalOpen: (createProjectModalOpen) => set({ createProjectModalOpen }),
   setCanvasSearchOpen: (canvasSearchOpen) =>
     set((s) => ({

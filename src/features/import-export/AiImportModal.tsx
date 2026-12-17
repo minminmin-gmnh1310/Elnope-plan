@@ -21,7 +21,10 @@ import { useWorkspaceStore } from '@/features/projects/useWorkspaceStore';
 import { Modal } from '@/features/ui/Modal';
 import { useUIStore } from '@/features/ui/useUIStore';
 
+import { MarkdownSync } from './MarkdownSync';
 export const AiImportModal: React.FC = () => {
+  const sync = useUIStore((s) => s.syncMode);
+  const current = useWorkspaceStore((s) => s.activeProject?.id);
   const open = useUIStore((s) => s.aiImportModalOpen);
   const setOpen = useUIStore((s) => s.setAiImportModalOpen);
   const setActiveView = useUIStore((s) => s.setActiveView);
@@ -128,6 +131,7 @@ export const AiImportModal: React.FC = () => {
     }
   };
 
+  if (open && sync && current) return <MarkdownSync key={current} />;
   return (
     <Modal
       open={open}
@@ -166,7 +170,12 @@ export const AiImportModal: React.FC = () => {
       }
     >
       <div className="space-y-4 text-xs">
-        {/* Step Switcher */}
+        <div className="flex gap-3 items-center">
+          <strong>Tạo dự án mới</strong>
+          <button className="ef-tool" disabled={!current} onClick={() => setOpen(true, true)}>
+            Cập nhật dự án hiện tại
+          </button>
+        </div>
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="inline-flex items-center gap-1 bg-canvas p-1 rounded-control border border-border/40">
             <button

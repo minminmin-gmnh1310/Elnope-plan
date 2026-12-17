@@ -1,3 +1,5 @@
+import { invoke } from '@tauri-apps/api/core';
+import { isTauriRuntime } from '@/features/persistence/persistenceService';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ChevronDown,
@@ -5,6 +7,7 @@ import {
   ArrowDown,
   ArrowRight,
   Download,
+  FolderOpen,
   GitFork,
   Plus,
   Redo2,
@@ -47,6 +50,7 @@ export const TopToolbar: React.FC = () => {
   const activeView = useUIStore((s) => s.activeView);
   const setActiveView = useUIStore((s) => s.setActiveView);
   const setCanvasSearchOpen = useUIStore((s) => s.setCanvasSearchOpen);
+  const openImport = useUIStore((s) => s.setAiImportModalOpen);
   const pushToast = useUIStore((s) => s.pushToast);
 
   const [editingTitle, setEditingTitle] = useState(false);
@@ -111,43 +115,50 @@ export const TopToolbar: React.FC = () => {
     });
   };
 
-  const handleExport = async (format: 'json' | 'md' | 'svg' | 'png') => {
+  const handleExport = async (format: 'json' | 'md' | 'svg' | 'png', editable = false) => {
     const bundle = exportActiveBundle();
     if (!bundle) return;
+    let path: string | undefined;
+    const saveExport = async (name: string, content: string | Blob, mime?: string) => {
+      if (!isTauriRuntime()) return triggerBrowserDownload(name, content, mime);
+      const bytes = Array.from(new Uint8Array(await new Blob([content]).arrayBuffer()));
+      path = await invoke<string>('save_plan_export', { name, bytes });
+    };
     const slug =
       bundle.project.name
         .toLowerCase()
-        .replace(/[^a-z0-9\u00C0-\u1EF9]+/gi, '-')
+        .replace(/[^\p{L}\p{N}]+/gu, '-')
         .replace(/^-|-$/g, '') || 'roadmap';
 
     try {
       if (format === 'json') {
-        triggerBrowserDownload(`${slug}.elnope.json`, exportProjectToSchemaJson(bundle));
+        await saveExport(`${slug}.elnope.json`, exportProjectToSchemaJson(bundle));
       } else if (format === 'md') {
-        triggerBrowserDownload(
-          `${slug}.md`,
-          exportProjectToMarkdown(bundle),
+        await saveExport(
+          `${slug}${editable ? '-sync' : ''}.md`,
+          exportProjectToMarkdown(bundle, { includeAnchors: editable }),
           'text/markdown;charset=utf-8'
         );
       } else if (format === 'svg') {
-        triggerBrowserDownload(
+        await saveExport(
           `${slug}.svg`,
           exportProjectGraphToSvg(bundle),
           'image/svg+xml;charset=utf-8'
         );
       } else if (format === 'png') {
         const blob = await exportProjectGraphToPngBlob(bundle);
-        triggerBrowserDownload(`${slug}.png`, blob, 'image/png');
+        await saveExport(`${slug}.png`, blob, 'image/png');
       }
       pushToast({
         kind: 'success',
         title: `Đã xuất tệp ${format.toUpperCase()} thành công`,
+        description: path,
       });
     } catch (err) {
       pushToast({
         kind: 'error',
         title: 'Xuất tệp thất bại',
-        description: err instanceof Error ? err.message : undefined,
+        description: err instanceof Error ? err.message : String(err),
       });
     }
     setMenu(null);
@@ -296,7 +307,16 @@ export const TopToolbar: React.FC = () => {
                   <SlidersHorizontal size={18} />
                 </button>
                 {menu === 'options' && (
-                  <div className="ef-popover w-[306px]">
+                  <div className="ef-popover w-[306px] max-h-[75vh] overflow-y-auto">
+                    <button
+                      className="ef-tool w-full"
+                      onClick={() => {
+                        setMenu(null);
+                        openImport(true, true);
+                      }}
+                    >
+                      Sửa bằng AI / Markdown
+                    </button>
                     <div className="px-2 py-1 space-y-2 text-content-secondary">
                       <label className="flex justify-between items-center">
                         Phụ thuộc mặc định
@@ -364,6 +384,26 @@ export const TopToolbar: React.FC = () => {
                         </button>
                       ))}
                     </div>
+                    <button
+                      className="ef-tool w-full"
+                      onClick={() => void handleExport('md', true)}
+                    >
+                      Markdown có mã định danh
+                    </button>
+                    {isTauriRuntime() && (
+                      <button
+                        className="ef-tool w-full"
+                        onClick={() => {
+                          setMenu(null);
+                          void invoke('open_plan_exports').catch(() =>
+                            pushToast({ kind: 'error', title: 'Không mở được thư mục xuất' })
+                          );
+                        }}
+                      >
+                        <FolderOpen size={16} />
+                        Mở thư mục đã xuất
+                      </button>
+                    )}
                   </div>
                 )}
               </div>

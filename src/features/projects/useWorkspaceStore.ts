@@ -1,3 +1,8 @@
+import {
+  applyPlanDiff,
+  type PlanDiffResult,
+  type Selection,
+} from '@/features/import-export/markdownSyncEngine';
 import { organizePlan } from './planEngine';
 import { isOriginalSample } from '@/features/persistence/bundleEngine';
 import { useUIStore } from '@/features/ui/useUIStore';
@@ -47,7 +52,7 @@ import { createDebouncedAsync, createId, nowIso } from '@/shared/utils/id';
 
 const MAX_UNDO_HISTORY = 50;
 
-interface GraphSnapshot {
+export interface GraphSnapshot {
   nodesById: Record<string, RoadmapNodeRecord>;
   nodeIds: string[];
   subtasksByNodeId: Record<string, SubtaskRecord[]>;
@@ -249,6 +254,7 @@ interface WorkspaceState {
     payload: RoadmapImportPayload,
     options?: { overrideName?: string; switchImmediately?: boolean }
   ) => Promise<string>;
+  applyMarkdownSyncDiff: (diff: PlanDiffResult, selection?: Selection) => void;
   exportActiveBundle: () => ProjectBundle | null;
   restoreWorkspaceFromJson: (rawJson: string) => Promise<{ ok: boolean; error?: string }>;
 
@@ -371,12 +377,10 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => {
     set({ changingProject: true });
     try {
       if (!(await get().flushPendingWrites())) {
-        useUIStore
-          .getState()
-          .pushToast({
-            kind: 'error',
-            title: 'Chưa thể lưu. Hãy đóng hộp thoại đang mở và chọn Thử lưu lại.',
-          });
+        useUIStore.getState().pushToast({
+          kind: 'error',
+          title: 'Chưa thể lưu. Hãy đóng hộp thoại đang mở và chọn Thử lưu lại.',
+        });
         return fallback;
       }
       return await action();
@@ -947,6 +951,14 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => {
         return bundle.project.id;
       }),
 
+    applyMarkdownSyncDiff: (diff, selection) => {
+      const before = get();
+      if (!before.activeProject || before.changingProject) throw Error('Dự án chưa sẵn sàng');
+      const project = before.activeProject;
+      applyGraphMutation((current) => applyPlanDiff(current, project, diff, selection), true);
+      if (get().nodeIds === before.nodeIds)
+        throw Error('Hãy hoàn thành các mục tiên quyết trước.');
+    },
     exportActiveBundle: () => {
       const s = get();
       if (!s.activeProject) return null;

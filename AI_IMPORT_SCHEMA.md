@@ -148,3 +148,22 @@ Markdown được chuyển sang JSON v1.0 rồi đi qua **cùng một bộ valid
 ## 11. Versioning
 
 Thay đổi không tương thích → tăng `schemaVersion` (ví dụ `"2.0"`) và thêm migrator `v1 → v2` trong `importEngine.ts`; không bao giờ phá vỡ khả năng đọc file `1.0` cũ.
+
+## 12. Sync-Ready Markdown (1.5.0)
+
+Dùng **Cập nhật dự án hiện tại** cho cú pháp sau. Xuất Markdown thường và JSON v1.0 vẫn dùng định dạng cũ.
+
+~~~markdown
+# Học toán
+## Đại số <!-- ef-node: node_1 -->
+- [x] [S] Véc-tơ <!-- ef-sub: sub_1 required -->
+> Ghi chú của mục
+## Giải tích
+### Đọc thêm
+- Đạo hàm
+Tài liệu: [Bài giảng](https://example.org)
+## Dependencies
+- Đại số → Giải tích <!-- ef: soft threshold 75 -->
+~~~
+
+Mã minh họa phải được thay bằng mã trong bản xuất. Giữ mã khi đổi tên, bỏ mã cho mục mới. Mã lạ hoặc trùng bị từ chối. Khi thiếu mã, so tên sau khi chuẩn hóa khoảng trắng và chữ hoa thường, đối chiếu nhiệm vụ trong từng mục. Nhiệm vụ mới mặc định A. Hỗ trợ cả hai thứ tự mức ưu tiên và dấu tích, tiêu đề con thành ghi chú, liên kết HTTP(S) trong Tài liệu hoặc References và khối markdown có ba dấu huyền. Kết nối dùng tên hoặc số thứ tự từ 1. Ghi chú nhiều dòng dùng tiền tố >. Chỉ bổ sung vẫn có thể cập nhật nội dung trùng, không đề xuất xóa. Đồng bộ đề xuất xóa phần thiếu. Kiểm tra DAG trước và sau lựa chọn.

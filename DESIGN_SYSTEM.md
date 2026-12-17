@@ -54,3 +54,6 @@
 
 ## Project navigation (1.4.0)
 Show session tabs below the toolbar when multiple plans are open. Stars pin plans first. The Projects view contains folder selection, filtering, trash and restoration. A persistent save alert offers retry.
+
+## Markdown sync
+Use the current project name in the dialog, an optional prompt section and grouped checkboxes for additions, edits and removals. Keep validation errors beside the apply action.

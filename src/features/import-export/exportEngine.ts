@@ -99,7 +99,10 @@ export function exportProjectToSchemaJson(bundle: ProjectBundle): string {
 /**
  * Exports a ProjectBundle into clean, human-readable Markdown that can also be re-imported.
  */
-export function exportProjectToMarkdown(bundle: ProjectBundle): string {
+export function exportProjectToMarkdown(
+  bundle: ProjectBundle,
+  { includeAnchors = false }: { includeAnchors?: boolean } = {}
+): string {
   const metrics = computeProjectProgress(
     bundle.project ? bundle.nodes : [],
     bundle.subtasks,
@@ -112,7 +115,14 @@ export function exportProjectToMarkdown(bundle: ProjectBundle): string {
   lines.push(`# ${bundle.project.name}`);
   lines.push('');
   if (bundle.project.description) {
-    lines.push(bundle.project.description);
+    lines.push(
+      includeAnchors
+        ? bundle.project.description
+            .split('\n')
+            .map((x) => '> ' + x)
+            .join('\n')
+        : bundle.project.description
+    );
     lines.push('');
   }
   lines.push(
@@ -128,22 +138,31 @@ export function exportProjectToMarkdown(bundle: ProjectBundle): string {
   }
 
   for (const node of [...bundle.nodes].sort((a, b) => a.sortOrder - b.sortOrder)) {
-    lines.push(`## ${node.title}`);
+    lines.push(`## ${node.title}${includeAnchors ? ' <!-- ef-node: ' + node.id + ' -->' : ''}`);
     lines.push('');
     const list = subsByNode.get(node.id) ?? [];
     for (const sub of list) {
       const box = sub.completed ? 'x' : ' ';
       lines.push(
-        `- [${box}] [${sub.priority}] ${sub.title}${sub.required ? ' <!-- required -->' : ''}`
+        `- [${box}] [${sub.priority}] ${sub.title}${includeAnchors ? ' <!-- ef-sub: ' + sub.id + (sub.required ? ' required' : '') + ' -->' : sub.required ? ' <!-- required -->' : ''}`
       );
     }
     if (node.referencesText) {
       lines.push('');
-      lines.push(`Tài liệu: ${node.referencesText}`);
+      lines.push(
+        `Tài liệu: ${includeAnchors ? node.referencesText.replace(/\n/g, '\n> Tài liệu: ') : node.referencesText}`
+      );
     }
     if (node.notes) {
       lines.push('');
-      lines.push(node.notes);
+      lines.push(
+        includeAnchors
+          ? node.notes
+              .split('\n')
+              .map((line) => '> ' + line)
+              .join('\n')
+          : node.notes
+      );
     }
     lines.push('');
   }
@@ -152,8 +171,20 @@ export function exportProjectToMarkdown(bundle: ProjectBundle): string {
     lines.push('## Dependencies');
     lines.push('');
     for (const e of bundle.edges) {
-      const src = nodeTitleMap.get(e.sourceNodeId) ?? e.sourceNodeId;
-      const tgt = nodeTitleMap.get(e.targetNodeId) ?? e.targetNodeId;
+      const endpoint = (id: string) => {
+        const title = nodeTitleMap.get(id) ?? id;
+        if (
+          includeAnchors &&
+          (/→|->/.test(title) ||
+            bundle.nodes.some(
+              (n) => n.id !== id && n.title.trim().toLowerCase() === title.trim().toLowerCase()
+            ))
+        )
+          return id;
+        return title;
+      };
+      const src = endpoint(e.sourceNodeId),
+        tgt = endpoint(e.targetNodeId);
       const rule = [
         e.dependencyType ?? bundle.project.dependencyMode,
         e.requirement ?? 'all',

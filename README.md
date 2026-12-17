@@ -40,6 +40,15 @@
 - **Việc tiếp theo** trong Tổng quan nhóm nhiệm vụ theo node. Bấm tên nhóm để xem các nhiệm vụ còn lại. Ở trang Nhiệm vụ, bấm **Thêm nhiệm vụ** để nhập hoặc dán nhiều dòng.
 - **Bố trí** cho phép chọn hướng trước khi sắp xếp. Nút tùy chọn cạnh **Thêm node** chứa quy tắc phụ thuộc mặc định, đường nối, lưới, bản đồ nhỏ và xuất tệp.
 
+### Chỉnh kế hoạch bằng Markdown trong 1.5.0
+1. Mở dự án rồi nhấn Ctrl+K, chọn **Sửa bằng AI / Markdown**. Có thể xuất riêng **Markdown có mã định danh** từ menu Roadmap.
+2. Chọn **Chỉ bổ sung** (mặc định) cho tài liệu rời, hoặc **Đồng bộ thông minh** cho bản kế hoạch đầy đủ. Mở bước 1 nếu muốn thêm tệp tham khảo và sao chép yêu cầu sang AI. Kiểm tra dữ liệu riêng tư trước khi chia sẻ.
+3. Dán kết quả hoặc mở tệp ở bước 2, chọn **Xem thay đổi**. Bỏ chọn các dòng không muốn áp dụng. Khi xóa mục, cần xử lý cả nhiệm vụ và liên kết đi kèm. Kiểm tra kỹ nhóm Xóa vì bảo vệ tiến độ chỉ giữ dấu tích của nhiệm vụ còn lại.
+4. Áp dụng và dùng Ctrl+Z ngay trong dự án để hoàn tác toàn bộ lần cập nhật. Không cần tài khoản hay kết nối mạng để xử lý Markdown.
+
+### Xuất dự án trên Windows
+Trong menu tùy chọn Roadmap, chọn JSON, Markdown, PNG hoặc SVG. Bấm **Mở thư mục đã xuất** để xem các tệp trong `Downloads/Elnope Flow/Du an da xuat`. Tệp trùng tên được đánh số. Bản web dùng thư mục tải xuống của trình duyệt.
+
 ### Quản lý nhiều kế hoạch
 - Trong **Dự án**, bấm sao để ghim, chọn **Chọn thư mục** để nhóm kế hoạch. Các thẻ thường chỉ mở trong phiên hiện tại.
 - **Thùng rác** giữ kế hoạch cho đến khi bạn khôi phục hoặc xác nhận xóa vĩnh viễn.
@@ -50,13 +59,13 @@
 ### Bản cài đặt chuẩn (NSIS Installer — Khuyên dùng)
 - Khi nâng cấp, thoát bản cũ trước. Nếu đang dùng dữ liệu V1, ứng dụng sao lưu cơ sở dữ liệu trong thư mục `backups` trước khi nâng cấp. Tránh mở lại bản 1.0.0 trên cùng dữ liệu sau nâng cấp.
 - Chạy tệp cài đặt:
-  `release-artifacts\Elnope Flow_1.4.0_x64-setup.exe`
+  `release-artifacts\Elnope Flow_1.5.0_x64-setup.exe`
 - Cài đặt ở chế độ người dùng hiện tại (`currentUser`), không yêu cầu quyền Administrator, tạo shortcut Start Menu & Desktop và hỗ trợ gỡ cài đặt chuẩn qua Windows Settings.
 - Dữ liệu lưu tại: `%APPDATA%\com.elnope.flow\elnope_flow.db` và `%APPDATA%\com.elnope.flow\backups\`.
 
 ### Bản chạy ngay không cần cài đặt (Portable Build)
 - Giải nén gói:
-  `release-artifacts\Elnope-Flow-1.4.0-win-x64-portable.zip` (hoặc mở thư mục `release-artifacts\Elnope-Flow-1.4.0-win-x64-portable\`) và chạy `elnope-flow.exe`.
+  `release-artifacts\Elnope-Flow-1.5.0-win-x64-portable.zip` (hoặc mở thư mục `release-artifacts\Elnope-Flow-1.5.0-win-x64-portable\`) và chạy `elnope-flow.exe`.
 - Khi có tệp đánh dấu `portable.mode` nằm cạnh `elnope-flow.exe`, toàn bộ cơ sở dữ liệu SQLite và bản sao lưu sẽ được lưu tự chứa ngay trong thư mục `./data/` cạnh file `.exe` (tiện mang theo USB hoặc ổ đĩa di động).
 
 ---

@@ -2,6 +2,15 @@
 
 Tất cả thay đổi đáng chú ý của Elnope Flow. Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo SemVer.
 
+## [1.5.0] — 2026-12-17
+
+- Xuất Markdown có mã định danh, tạo yêu cầu chỉnh sửa kèm nhiều nguồn và cập nhật dự án hiện tại.
+- Xem trước từng thay đổi, giữ dấu tích đã hoàn thành, kiểm tra vòng lặp và hoàn tác một lần.
+
+## [1.4.1] — 2026-12-17
+
+- Thêm thư mục riêng cho tệp xuất dự án trên Windows, nút mở thư mục và đánh số tệp trùng tên.
+
 ## [1.4.0] — 2026-12-16
 
 - Giữ kế hoạch đang sửa khi ghi thất bại và cho phép thử lưu lại trước khi chuyển kế hoạch hoặc thoát.

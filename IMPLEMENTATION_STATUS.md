@@ -1,8 +1,10 @@
 # IMPLEMENTATION_STATUS.md
 
-- **Current Version:** `1.4.0`
-- **Last Updated:** 2026-12-16
+- **Current Version:** `1.5.0`
+- **Last Updated:** 2026-12-17
 - **Overall Build Status:** Passing (`lint`, `typecheck`, `vitest`, `cargo test`, `tauri build` NSIS + Portable)
+
+Markdown sync supports anchored renames, source attachments, selective preview, DAG validation and one-step undo. Windows exports use a dedicated Downloads folder with collision-safe filenames.
 
 ## 1. Implemented and Verified (Automated Tests + Build)
 - **Core Engines & State:** DAG Dependency Engine (cycle/self-loop/duplicate/missing-node checks, Soft/Hard modes), Progress Engine (`Σcompleted / Σtotal`, 0-subtask manual rule, tier completion vs composition), ELK worker Auto-Layout (`TB`/`LR`), 50-step Undo/Redo, normalized `useWorkspaceStore`.
@@ -11,7 +13,7 @@
 - **AI Import / Export:** Zod `schemaVersion: "1.0"`, prompt generator, structured Markdown import, JSON and structured Markdown with per-edge rules, routed SVG/PNG 2x export.
 - **Views & Components:** Collapsible Sidebar, Top Toolbar, React Flow Canvas + memoized `RoadmapNode`/`DependencyEdge`, resizable `NodeInspector`, Dashboard, virtualized `TasksView`, `ProjectsView` + Templates + Custom Priorities, `StatsView`, `SettingsView`, `CommandPalette` (`Ctrl+K`).
 - **Multiple plans** — session tabs, persistent pins and folders, reversible trash, failure handling on switch and normal desktop close.
-- **Automated Verification:** `eslint` (0 errors), `tsc --noEmit` (0 errors), `vitest run` (24/24 tests incl. 100-node / 3,000-subtask render-isolation & 20-project-switch benchmarks), `cargo test` (6/6 SQLite tests), `npx.cmd tauri build` (NSIS `.exe` + Portable `.zip`).
+- **Automated Verification:** `eslint` (0 errors), `tsc --noEmit` (0 errors), `vitest run` (31/31 tests incl. 100-node / 3,000-subtask render-isolation & 20-project-switch benchmarks), `cargo test` (7/7 Rust tests), `npx.cmd tauri build` (Windows x64 EXE).
 
 ## Desktop UI 1.3
 - Sidebar outline, searchable Vietnamese text with or without accents, keyboard result navigation, a pending-task shortcut, grouped next actions and reduced visual chrome across all six screens.

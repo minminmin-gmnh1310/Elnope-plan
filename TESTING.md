@@ -7,10 +7,13 @@
 |---|---|---|
 | Lint | `npm.cmd run lint` | **PASS** (0 errors) |
 | Typecheck | `npm.cmd run typecheck` | **PASS** (`tsc --noEmit` 0 errors) |
-| Frontend Unit / Integration / UI / Benchmark | `npm.cmd run test` | **PASS** (24/24 tests, 5 files) |
-| Rust SQLite Tests | `cargo test --manifest-path src-tauri/Cargo.toml` | **PASS** (6/6 tests) |
+| Frontend Unit / Integration / UI / Benchmark | `npm.cmd run test` | **PASS** (31/31 tests, 6 files) |
+| Rust SQLite Tests | `cargo test --manifest-path src-tauri/Cargo.toml` | **PASS** (7/7 tests) |
 | Frontend Production Build | `npm.cmd run build` | **PASS** (`vite build`) |
 | Windows Installer Build | `npx.cmd tauri build` | **PASS** (NSIS `.exe` built) |
+
+## Markdown sync
+Run npx.cmd vitest run src/test/markdownSync.test.ts for anchors, metadata, progress, append, DAG failures, plain Markdown, prompt sources and undo.
 
 ## Multiple plans
 - uiAndBenchmark.test.tsx checks 30 distinct projects, changing plans immediately after edits, reopening workspace state, copying and deleting the copy. db.rs checks 50 plans in an isolated SQLite file, modifies one, removes another and checks all 49 survivors after reopening.

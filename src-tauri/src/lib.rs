@@ -1,3 +1,4 @@
+mod exports;
 pub mod db;
 pub mod models;
 
@@ -160,6 +161,8 @@ pub fn run() {
             db_load_backup_json,
             db_delete_backup,
             db_flush,
+            exports::save_plan_export,
+            exports::open_plan_exports,
             app_exit_cleanly,
         ])
         .build(tauri::generate_context!())
